@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AiSniProxy.App.ViewModels"
+             x:Class="AiSniProxy.App.Views.DomainsPage"
+             x:DataType="vm:DomainsViewModel">
+
+  <StackPanel Spacing="16">
+
+    <StackPanel Spacing="5">
+      <TextBlock Classes="h1" Text="Домены"/>
+      <TextBlock Classes="dim" Text="Полный список имён, которые направляются на релей. Wildcard-записи с точкой покрывают все поддомены."/>
+    </StackPanel>
+
+    <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
+      <TextBox Watermark="Поиск по имени, например claude или gemini…" Text="{Binding Search}" MinHeight="42"/>
+      <Border Classes="chip" Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+        <TextBlock Text="{Binding Summary}" FontSize="13" Foreground="{StaticResource TextSecondaryBrush}"/>
+      </Border>
+    </Grid>
+
+    <Border Classes="card" Padding="6">
+      <Panel>
+        <ListBox ItemsSource="{Binding Filtered}" Height="478"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 BorderThickness="0" Background="Transparent" Padding="4"
+                 ItemContainerTheme="{StaticResource RowListBoxItem}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <Border Padding="12,6" Background="Transparent">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <Ellipse Width="6" Height="6" VerticalAlignment="Center"
+                           Fill="{StaticResource AccentBrush}" Opacity="0.55"/>
+                  <TextBlock Classes="mono" Text="{Binding}" Foreground="{StaticResource TextPrimaryBrush}"/>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="10" IsVisible="{Binding !HasItems}">
+          <Path Data="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2L20.5 20.5"
+                Width="34" Height="34" Stretch="Uniform" Stroke="{StaticResource TextMutedBrush}"
+                StrokeThickness="1.5" StrokeJoin="Round" HorizontalAlignment="Center"/>
+          <TextBlock Classes="dim" Text="Ничего не найдено" HorizontalAlignment="Center"/>
+        </StackPanel>
+      </Panel>
+    </Border>
+
+    <TextBlock Classes="muted" Text="Показаны первые 600 имён — уточните запрос, чтобы увидеть остальные."
+               IsVisible="{Binding Truncated}"/>
+
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AiSniProxy.App.ViewModels"
+             x:Class="AiSniProxy.App.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel">
+
+  <StackPanel Spacing="16">
+
+    <StackPanel Spacing="5">
+      <TextBlock Classes="h1" Text="Обзор"/>
+      <TextBlock Classes="dim" Text="Один переключатель — и имена ИИ-сервисов идут через релей. Остальной трафик, банк и рабочие сервисы не затрагиваются."/>
+    </StackPanel>
+
+    <Border Classes="card" Padding="26">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Spacing="12" VerticalAlignment="Center" MaxWidth="640">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Ellipse Width="11" Height="11" VerticalAlignment="Center" Fill="{StaticResource SuccessBrush}" IsVisible="{Binding HostsOn}"/>
+            <Ellipse Width="11" Height="11" VerticalAlignment="Center" Fill="{StaticResource WarningBrush}" IsVisible="{Binding HostsDamaged}"/>
+            <Ellipse Width="11" Height="11" VerticalAlignment="Center" Fill="{StaticResource TextMutedBrush}" IsVisible="{Binding HostsIdle}"/>
+            <TextBlock Classes="h2" Text="{Binding HostsStatusLine}" TextWrapping="Wrap"/>
+          </StackPanel>
+          <TextBlock Classes="dim" Text="Меняется только помеченный блок файла hosts: перед правкой — резервная копия, выключение возвращает файл байт в байт."/>
+          <WrapPanel ItemSpacing="10" LineSpacing="10" Margin="0,6,0,0">
+            <Button Theme="{StaticResource AccentButton}" Content="Включить через hosts"
+                    Command="{Binding EnableHostsCommand}" IsVisible="{Binding !HostsOn}"/>
+            <Button Theme="{StaticResource DangerButton}" Content="Выключить"
+                    Command="{Binding DisableHostsCommand}" IsVisible="{Binding HostsOn}"/>
+            <Button Theme="{StaticResource GhostButton}" Content="Обновить список"
+                    Command="{Binding RefreshListCommand}"/>
+            <Button Theme="{StaticResource GhostButton}" Content="Файл hosts"
+                    Command="{Binding OpenHostsCommand}"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8" IsVisible="{Binding Busy}">
+              <ProgressBar IsIndeterminate="True" Width="70" Height="4"/>
+              <TextBlock Classes="muted" Text="Работаю…"/>
+            </StackPanel>
+          </WrapPanel>
+        </StackPanel>
+
+        <Panel Grid.Column="1" Width="88" Height="88" VerticalAlignment="Center">
+          <Ellipse Width="88" Height="88" Fill="{StaticResource AccentSoftBrush}"/>
+          <Path Data="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.7-7.5 10.4-4.3-1.7-7.5-5.8-7.5-10.4V5.5zM8.8 12l2.2 2.2 4.2-4.6"
+                Width="44" Height="44" Stretch="Uniform" Stroke="{StaticResource AccentBrush}" StrokeThickness="1.6"
+                StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Panel>
+      </Grid>
+    </Border>
+
+    <Border CornerRadius="11" Padding="14,10" IsVisible="{Binding MessageIsSuccess}"
+            Background="#182A1F" BorderBrush="#2B4A38" BorderThickness="1">
+      <TextBlock Text="{Binding Message}" FontSize="13.5" TextWrapping="Wrap" Foreground="{StaticResource SuccessBrush}"/>
+    </Border>
+    <Border CornerRadius="11" Padding="14,10" IsVisible="{Binding MessageIsError}"
+            Background="#2A1A1E" BorderBrush="#54303A" BorderThickness="1">
+      <TextBlock Text="{Binding Message}" FontSize="13.5" TextWrapping="Wrap" Foreground="{StaticResource DangerBrush}"/>
+    </Border>
+
+    <UniformGrid Rows="1" Columns="4">
+      <Border Classes="card" Margin="0,0,10,0" Padding="16">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="muted" Text="Имён в списке"/>
+          <TextBlock FontSize="25" FontWeight="Bold" Text="{Binding DomainCount}"/>
+          <TextBlock Classes="muted" Text="{Binding ListSource, StringFormat='источник: {0}'}" TextWrapping="Wrap"/>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" Margin="0,0,10,0" Padding="16">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="muted" Text="Режим hosts"/>
+          <TextBlock FontSize="21" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Text="Включён" IsVisible="{Binding HostsOn}"/>
+          <TextBlock FontSize="21" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Text="Выключен" IsVisible="{Binding !HostsOn}"/>
+          <TextBlock Classes="muted" Text="{Binding EntryCount, StringFormat='{}{0} записей в блоке'}"/>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" Margin="0,0,10,0" Padding="16">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="muted" Text="Входная нода"/>
+          <TextBlock FontSize="20" FontWeight="Bold" Classes="mono" Text="{Binding EntryAddress}" TextWrapping="Wrap"/>
+          <TextBlock Classes="muted" Text="меняется в настройках"/>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" Padding="16">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="muted" Text="Локальный прокси"/>
+          <TextBlock FontSize="21" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" Text="Работает" IsVisible="{Binding ProxyRunning}"/>
+          <TextBlock FontSize="21" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}" Text="Остановлен" IsVisible="{Binding !ProxyRunning}"/>
+          <Button Content="Открыть" Theme="{StaticResource GhostButton}" Padding="12,6" MinHeight="30" FontSize="12.5"
+                  Command="{Binding OpenRelayCommand}" HorizontalAlignment="Left"/>
+        </StackPanel>
+      </Border>
+    </UniformGrid>
+
+    <Border Classes="card">
+      <StackPanel Spacing="14">
+        <TextBlock Classes="h2" Text="Как это работает"/>
+        <Grid ColumnDefinitions="1*,1*,1*">
+          <StackPanel Grid.Column="0" Spacing="8" Margin="0,0,14,0">
+            <Border Classes="chip" HorizontalAlignment="Left" Background="{StaticResource AccentSoftBrush}" BorderBrush="#33406E">
+              <TextBlock Text="1" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" FontSize="13"/>
+            </Border>
+            <TextBlock Classes="h3" Text="Список имён"/>
+            <TextBlock Classes="dim" Text="~1200 имён Claude, ChatGPT, Gemini и других; внутри приложения хранится встроенная копия списка."/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="8" Margin="0,0,14,0">
+            <Border Classes="chip" HorizontalAlignment="Left" Background="{StaticResource AccentSoftBrush}" BorderBrush="#33406E">
+              <TextBlock Text="2" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" FontSize="13"/>
+            </Border>
+            <TextBlock Classes="h3" Text="Маршрут на релей"/>
+            <TextBlock Classes="dim" Text="Только перечисленные имена уходят на входную ноду — через hosts или PAC-скрипт. Фильтр видит обычный HTTPS."/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="8">
+            <Border Classes="chip" HorizontalAlignment="Left" Background="{StaticResource AccentSoftBrush}" BorderBrush="#33406E">
+              <TextBlock Text="3" FontWeight="Bold" Foreground="{StaticResource AccentBrush}" FontSize="13"/>
+            </Border>
+            <TextBlock Classes="h3" Text="Релей за границей"/>
+            <TextBlock Classes="dim" Text="Нода передаёт соединение сервису нетронутым — тот видит зарубежный адрес и пропускает."/>
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </Border>
+
+  </StackPanel>
+</UserControl>

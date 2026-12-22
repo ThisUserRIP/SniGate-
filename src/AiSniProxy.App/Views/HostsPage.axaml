@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AiSniProxy.App.ViewModels"
+             x:Class="AiSniProxy.App.Views.HostsPage"
+             x:DataType="vm:HostsViewModel">
+
+  <StackPanel Spacing="16">
+
+    <StackPanel Spacing="5">
+      <TextBlock Classes="h1" Text="Файл hosts"/>
+      <TextBlock Classes="dim" Text="Правится только помеченный блок файла hosts: копия перед каждой правкой, атомарная запись, выключение возвращает файл байт в байт."/>
+    </StackPanel>
+
+    <Border Classes="card" Padding="26">
+      <StackPanel Spacing="14">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Ellipse Width="11" Height="11" VerticalAlignment="Center" Fill="{StaticResource SuccessBrush}" IsVisible="{Binding IsOn}"/>
+          <Ellipse Width="11" Height="11" VerticalAlignment="Center" Fill="{StaticResource WarningBrush}" IsVisible="{Binding IsDamaged}"/>
+          <Ellipse Width="11" Height="11" VerticalAlignment="Center" Fill="{StaticResource TextMutedBrush}" IsVisible="{Binding !IsOn}"/>
+          <TextBlock Classes="h2" Text="{Binding StateTitle}"/>
+        </StackPanel>
+        <TextBlock Classes="dim" Text="{Binding StateLine}"/>
+        <WrapPanel ItemSpacing="10" LineSpacing="10">
+          <Button Theme="{StaticResource AccentButton}" Content="Включить режим" Command="{Binding EnableCommand}" IsVisible="{Binding !IsOn}"/>
+          <Button Theme="{StaticResource DangerButton}" Content="Выключить режим" Command="{Binding DisableCommand}" IsVisible="{Binding IsOn}"/>
+          <Button Theme="{StaticResource GhostButton}" Content="Сбросить кэш DNS" Command="{Binding FlushDnsCommand}"/>
+          <Button Theme="{StaticResource GhostButton}" Content="Открыть папку" Command="{Binding OpenFolderCommand}"/>
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8" IsVisible="{Binding Busy}">
+            <ProgressBar IsIndeterminate="True" Width="70" Height="4"/>
+            <TextBlock Classes="muted" Text="Работаю…"/>
+          </StackPanel>
+        </WrapPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasMessage}">
+          <TextBlock Text="{Binding Message}" FontSize="13.5" TextWrapping="Wrap"
+                     Foreground="{StaticResource SuccessBrush}" IsVisible="{Binding !MessageIsError}"/>
+          <TextBlock Text="{Binding Message}" FontSize="13.5" TextWrapping="Wrap"
+                     Foreground="{StaticResource DangerBrush}" IsVisible="{Binding MessageIsError}"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Grid ColumnDefinitions="1.2*,1*">
+      <Border Classes="card" Margin="0,0,10,0">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="Образец записей"/>
+          <TextBlock Classes="dim" Text="Строки внутри помеченного блока: каждая направляет одно имя на адрес релея."/>
+          <Panel MinHeight="120">
+            <StackPanel Spacing="4" IsVisible="{Binding IsOn}">
+              <ItemsControl ItemsSource="{Binding SampleNames}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Classes="mono" Text="{Binding}" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,2"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <StackPanel Spacing="6" VerticalAlignment="Center" IsVisible="{Binding !IsOn}">
+              <TextBlock Classes="mono" Text="203.0.113.10    claude.ai" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Classes="mono" Text="203.0.113.10    chatgpt.com" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Classes="mono" Text="203.0.113.10    gemini.google.com" Foreground="{StaticResource TextMutedBrush}"/>
+              <TextBlock Classes="muted" Text="Так выглядят строки после включения."/>
+            </StackPanel>
+          </Panel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" Grid.Column="1">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="Резервные копии"/>
+          <TextBlock Classes="dim" Text="Копия создаётся перед каждой правкой и хранится рядом с файлом hosts."/>
+          <Panel MinHeight="120">
+            <StackPanel Spacing="4" IsVisible="{Binding IsOn}">
+              <ItemsControl ItemsSource="{Binding Backups}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Classes="mono" Text="{Binding}" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <TextBlock Classes="muted" Text="Пока копий нет — они появятся после первой правки." VerticalAlignment="Center" IsVisible="{Binding !IsOn}"/>
+          </Panel>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Border Classes="card" Background="{StaticResource AccentSoftBrush}" BorderBrush="#33406E">
+      <StackPanel Spacing="8">
+        <TextBlock Classes="h3" Text="Важно про браузеры"/>
+        <TextBlock Classes="dim" Text="Если режим включён, а сайт всё равно отказывает — выключите «Безопасный DNS» (DoH) в браузере и перезапустите его."/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Classes="muted" Text="Файл:" VerticalAlignment="Center"/>
+          <Border Classes="chip" Padding="10,5" MaxWidth="460" HorizontalAlignment="Left">
+            <TextBlock Classes="mono" Text="{Binding HostsPath}" Foreground="{StaticResource TextSecondaryBrush}"
+                       TextTrimming="CharacterEllipsis"/>
+          </Border>
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{Binding EnabledComment}" IsVisible="{Binding IsOn}"/>
+      </StackPanel>
+    </Border>
+
+  </StackPanel>
+</UserControl>

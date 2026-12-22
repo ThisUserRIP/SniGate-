@@ -1,0 +1,119 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:AiSniProxy.App"
+        xmlns:vms="clr-namespace:AiSniProxy.App.ViewModels"
+        xmlns:views="clr-namespace:AiSniProxy.App.Views"
+        x:Class="AiSniProxy.App.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="SniGate — AI SNI Proxy"
+        Width="1080"
+        Icon="avares://AiSniProxy.App/Assets/app.ico"
+        CanResize="False"
+        SizeToContent="Height"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaChromeHints="NoChrome"
+        SystemDecorations="Full"
+        TransparencyBackgroundFallback="{StaticResource Bg0Brush}"
+        Background="{StaticResource Bg0Brush}"
+        Foreground="{StaticResource TextPrimaryBrush}"
+        FontFamily="{StaticResource UiFont}">
+
+  <Window.Resources>
+    <DataTemplate x:Key="NavTemplate" x:DataType="vm:NavItem">
+      <Panel Height="42">
+        <StackPanel Orientation="Horizontal" Margin="14,0" Spacing="12" VerticalAlignment="Center">
+          <Path Classes="icon" Data="{Binding Icon}" Width="19" Height="19" Stretch="Uniform"
+                Stroke="{StaticResource TextSecondaryBrush}" StrokeThickness="1.7"
+                StrokeJoin="Round"/>
+          <TextBlock Text="{Binding Title}" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Panel>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="{x:Type vms:DashboardViewModel}">
+      <views:DashboardPage/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vms:DomainsViewModel}">
+      <views:DomainsPage/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vms:HostsViewModel}">
+      <views:HostsPage/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vms:RelayViewModel}">
+      <views:RelayPage/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vms:SettingsViewModel}">
+      <views:SettingsPage/>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vms:AboutViewModel}">
+      <views:AboutPage/>
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="250,*">
+
+    <Border Grid.Column="0" Background="{StaticResource Bg1Brush}" BorderBrush="{StaticResource DividerBrush}" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,*,Auto">
+
+        <StackPanel Margin="22,18,0,6" Orientation="Horizontal" Spacing="12">
+          <Panel Width="40" Height="40">
+            <Border CornerRadius="12" Background="{StaticResource AccentGradientBrush}" BoxShadow="0 6 18 #3D6D7CFF"/>
+            <Path Data="M12 2.5l7.5 3v5.6c0 4.6-3.2 8.7-7.5 10.4-4.3-1.7-7.5-5.8-7.5-10.4V5.5z"
+                  Width="22" Height="22" Stretch="Uniform" Stroke="White" StrokeThickness="1.6"
+                  StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Panel>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="SniGate" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+            <TextBlock Text="AI SNI Proxy" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="0,1,0,0"/>
+          </StackPanel>
+        </StackPanel>
+
+        <ListBox Grid.Row="1" Classes="nav"
+                 ItemsSource="{Binding Items}"
+                 SelectedItem="{Binding CurrentItem}"
+                 ItemTemplate="{StaticResource NavTemplate}"
+                 Margin="0,14,0,0"/>
+
+        <StackPanel Grid.Row="2" Margin="20,0,18,16" Spacing="12">
+          <Border CornerRadius="11" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" Padding="13,11">
+            <StackPanel Spacing="7">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Ellipse Width="9" Height="9" VerticalAlignment="Center" Fill="{StaticResource SuccessBrush}" IsVisible="{Binding HostsActive}"/>
+                <Ellipse Width="9" Height="9" VerticalAlignment="Center" Fill="{StaticResource TextMutedBrush}" IsVisible="{Binding !HostsActive}"/>
+                <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+              </StackPanel>
+              <TextBlock Text="{Binding StatusDetail}" FontSize="11.5" Foreground="{StaticResource TextMutedBrush}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+          <TextBlock Text="{Binding AppVersion}" FontSize="11" Foreground="{StaticResource TextMutedBrush}" Margin="2,0,0,0"/>
+        </StackPanel>
+
+      </Grid>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="46,*">
+
+      <Panel Grid.Row="0" x:Name="TitleBar" Background="Transparent" PointerPressed="OnTitleBarPointerPressed">
+        <TextBlock Text="{Binding Title}" Margin="20,0,0,0" VerticalAlignment="Center"
+                   FontSize="12.5" Foreground="{StaticResource TextMutedBrush}"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Classes="chrome" Click="OnMinimize" ToolTip.Tip="Свернуть">
+            <Path Data="M5.2 11.1h13.6v1.8H5.2z" Fill="{Binding $parent[Button].Foreground}" Width="15" Height="15" Stretch="Uniform"/>
+          </Button>
+          <Button Classes="chrome close" Click="OnClose" ToolTip.Tip="Закрыть">
+            <Path Data="M7 7l10 10M17 7L7 17" Stroke="{Binding $parent[Button].Foreground}" StrokeThickness="1.6" Width="14" Height="14" Stretch="Uniform"/>
+          </Button>
+        </StackPanel>
+      </Panel>
+
+      <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+        <Panel Margin="30,10,30,26" MaxWidth="1060" HorizontalAlignment="Stretch">
+          <ContentControl Content="{Binding CurrentItem.Page}"/>
+        </Panel>
+      </ScrollViewer>
+
+    </Grid>
+  </Grid>
+</Window>

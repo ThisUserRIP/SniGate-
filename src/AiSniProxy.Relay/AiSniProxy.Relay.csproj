@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AiSniProxy.Relay</RootNamespace>
+    <AssemblyName>AiSniProxy.Relay</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AiSniProxy.Core\AiSniProxy.Core.csproj" />
+  </ItemGroup>
+
+</Project>

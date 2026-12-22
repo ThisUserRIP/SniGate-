@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AiSniProxy.App.ViewModels"
+             x:Class="AiSniProxy.App.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel">
+
+  <StackPanel Spacing="16">
+
+    <StackPanel Spacing="5">
+      <TextBlock Classes="h1" Text="Настройки"/>
+      <TextBlock Classes="dim" Text="Адрес входной ноды, источник списка имён и порты локальных сервисов. Настройки применяются после сохранения."/>
+    </StackPanel>
+
+    <Border CornerRadius="11" Padding="14,10" IsVisible="{Binding IsDemo}"
+            Background="#2A2418" BorderBrush="#544632" BorderThickness="1">
+      <TextBlock Text="Демо-режим: изменения не затрагивают систему и сохраняются во временный файл." FontSize="13.5" TextWrapping="Wrap" Foreground="{StaticResource WarningBrush}"/>
+    </Border>
+
+    <Grid ColumnDefinitions="1.15*,1*" Margin="0,4,0,0">
+
+      <Border Classes="card" Grid.Column="0" Margin="0,0,10,0">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="h2" Text="Подключение"/>
+
+          <StackPanel Spacing="5">
+            <TextBlock Classes="dim" Text="Адрес входной ноды (релея)"/>
+            <TextBox Text="{Binding EntryAddress}"/>
+          </StackPanel>
+
+          <StackPanel Spacing="5">
+            <TextBlock Classes="dim" Text="Источник списка доменов (URL)"/>
+            <TextBox Text="{Binding ListUrl}"/>
+          </StackPanel>
+
+          <StackPanel Spacing="5">
+            <TextBlock Classes="dim" Text="Путь к файлу hosts (пусто — системный)"/>
+            <TextBox Text="{Binding HostsPath}"/>
+            <TextBlock Classes="muted" Text="{Binding DefaultHostsHint}"/>
+          </StackPanel>
+
+          <Grid ColumnDefinitions="1*,1*,1*">
+            <StackPanel Grid.Column="0" Spacing="5" Margin="0,0,8,0">
+              <TextBlock Classes="dim" Text="Порт прокси"/>
+              <TextBox Text="{Binding ProxyPort}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="5" Margin="0,0,8,0">
+              <TextBlock Classes="dim" Text="Порт PAC"/>
+              <TextBox Text="{Binding PacPort}"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="5">
+              <TextBlock Classes="dim" Text="Порт релея"/>
+              <TextBox Text="{Binding RelayPort}"/>
+            </StackPanel>
+          </Grid>
+
+          <ToggleSwitch Content="Запускать PAC-сервер вместе с прокси" IsChecked="{Binding PacEnabled}" Theme="{StaticResource ModernSwitch}"/>
+
+          <WrapPanel ItemSpacing="10" LineSpacing="10" Margin="0,2,0,0">
+            <Button Theme="{StaticResource AccentButton}" Content="Сохранить" Command="{Binding SaveCommand}"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="8" IsVisible="{Binding HasMessage}">
+              <TextBlock Text="{Binding Message}" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center"
+                         Foreground="{StaticResource SuccessBrush}" IsVisible="{Binding !MessageIsError}" MaxWidth="330"/>
+              <TextBlock Text="{Binding Message}" FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center"
+                         Foreground="{StaticResource DangerBrush}" IsVisible="{Binding MessageIsError}" MaxWidth="330"/>
+            </StackPanel>
+          </WrapPanel>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Grid.Column="1" Spacing="14">
+
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="Свой список доменов"/>
+            <TextBlock Classes="dim" Text="Имена по одному в строке, строки с # игнорируются. Добавляются к списку при сохранении."/>
+            <TextBox Text="{Binding ExtraDomains}" AcceptsReturn="True" Height="150"
+                     TextWrapping="NoWrap" Classes="mono" FontSize="12.5"/>
+          </StackPanel>
+        </Border>
+
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="Обслуживание"/>
+            <TextBlock Classes="dim" Text="Список обновляется при запуске; здесь можно обновить вручную."/>
+            <WrapPanel ItemSpacing="10" LineSpacing="10">
+              <Button Theme="{StaticResource GhostButton}" Content="Обновить список сейчас" Command="{Binding RefreshListCommand}"/>
+              <Button Theme="{StaticResource GhostButton}" Content="Сбросить кэш DNS" Command="{Binding FlushDnsCommand}"/>
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+
+      </StackPanel>
+    </Grid>
+
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>AiSniProxy.Core</RootNamespace>
+    <AssemblyName>AiSniProxy.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\fallback.txt" />
+  </ItemGroup>
+
+</Project>

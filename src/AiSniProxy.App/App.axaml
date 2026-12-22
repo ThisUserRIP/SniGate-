@@ -1,0 +1,423 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AiSniProxy.App.App"
+             RequestedThemeVariant="Dark">
+
+  <Application.Resources>
+    <ResourceDictionary>
+
+      <Color x:Key="Bg0Color">#0B0D12</Color>
+      <Color x:Key="Bg1Color">#0F121A</Color>
+      <Color x:Key="CardColor">#161A24</Color>
+      <Color x:Key="Card2Color">#1C2230</Color>
+      <Color x:Key="BorderColor">#272E3D</Color>
+      <Color x:Key="TextPrimaryColor">#EAEDF5</Color>
+      <Color x:Key="TextSecondaryColor">#98A1B3</Color>
+      <Color x:Key="TextMutedColor">#66708A</Color>
+      <Color x:Key="AccentColor">#6D7CFF</Color>
+      <Color x:Key="Accent2Color">#9E77FF</Color>
+      <Color x:Key="AccentSoftColor">#1A2138</Color>
+      <Color x:Key="SuccessColor">#3DDC97</Color>
+      <Color x:Key="WarningColor">#FFB454</Color>
+      <Color x:Key="DangerColor">#FF6B78</Color>
+
+      <SolidColorBrush x:Key="Bg0Brush" Color="{StaticResource Bg0Color}"/>
+      <SolidColorBrush x:Key="Bg1Brush" Color="{StaticResource Bg1Color}"/>
+      <SolidColorBrush x:Key="CardBrush" Color="{StaticResource CardColor}"/>
+      <SolidColorBrush x:Key="Card2Brush" Color="{StaticResource Card2Color}"/>
+      <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+      <SolidColorBrush x:Key="TextMutedBrush" Color="{StaticResource TextMutedColor}"/>
+      <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+      <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}"/>
+      <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+      <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+      <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#161C28"/>
+      <SolidColorBrush x:Key="NavActiveBrush" Color="#1B2334"/>
+      <SolidColorBrush x:Key="DividerBrush" Color="#1E2532"/>
+
+      <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="{StaticResource AccentColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource Accent2Color}" Offset="1"/>
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="AccentHoverBrush" Color="#7E8CFF"/>
+      <SolidColorBrush x:Key="AccentPressedBrush" Color="#5A69E8"/>
+
+      <FontFamily x:Key="UiFont">Segoe UI Variable Display, Segoe UI, Inter, DejaVu Sans</FontFamily>
+      <FontFamily x:Key="MonoFont">JetBrains Mono, Cascadia Mono, Consolas, DejaVu Sans Mono</FontFamily>
+
+      <ControlTheme x:Key="AccentButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AccentGradientBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="18,9"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border x:Name="root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+          <Setter Property="Background" Value="{StaticResource AccentHoverBrush}"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#root">
+          <Setter Property="Background" Value="{StaticResource AccentPressedBrush}"/>
+        </Style>
+        <Style Selector="^:disabled /template/ Border#root">
+          <Setter Property="Opacity" Value="0.45"/>
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="GhostButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Card2Brush}"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="10"/>
+        <Setter Property="Padding" Value="16,9"/>
+        <Setter Property="MinHeight" Value="38"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border x:Name="root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Margin="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+          <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#root">
+          <Setter Property="Background" Value="#232B3C"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#root">
+          <Setter Property="Background" Value="#1A212E"/>
+        </Style>
+        <Style Selector="^:disabled /template/ Border#root">
+          <Setter Property="Opacity" Value="0.45"/>
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+        <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+        <Style Selector="^:pointerover">
+          <Setter Property="Foreground" Value="#FF8B94"/>
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#root">
+          <Setter Property="Background" Value="#2C1E26"/>
+          <Setter Property="BorderBrush" Value="#54303A"/>
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="ChromeButton" TargetType="Button">
+        <Setter Property="Width" Value="44"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border x:Name="root" Background="{TemplateBinding Background}" CornerRadius="9" Margin="4,5">
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+          <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#root">
+          <Setter Property="Background" Value="#1C2230"/>
+        </Style>
+        <Style Selector="^:pressed /template/ Border#root">
+          <Setter Property="Background" Value="#252C3B"/>
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="NavListBoxItem" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Margin" Value="12,3"/>
+        <Setter Property="MinHeight" Value="42"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border x:Name="root" Background="Transparent" CornerRadius="11">
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                Margin="{TemplateBinding Padding}"
+                                VerticalContentAlignment="Center"/>
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:selected /template/ Border#root">
+          <Setter Property="Background" Value="{StaticResource NavActiveBrush}"/>
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#root">
+          <Setter Property="Background" Value="{StaticResource NavHoverBrush}"/>
+        </Style>
+        <Style Selector="^:selected:pointerover /template/ Border#root">
+          <Setter Property="Background" Value="{StaticResource NavActiveBrush}"/>
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="LogListBoxItem" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+
+      <ControlTheme x:Key="RowListBoxItem" TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="MinHeight" Value="0"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border x:Name="root" Background="Transparent" CornerRadius="8" Margin="2,1">
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"/>
+            </Border>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#root">
+          <Setter Property="Background" Value="{StaticResource NavHoverBrush}"/>
+        </Style>
+        <Style Selector="^:selected /template/ Border#root">
+          <Setter Property="Background" Value="{StaticResource NavActiveBrush}"/>
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="ModernSwitch" TargetType="ToggleSwitch">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <Grid Width="46" Height="26" VerticalAlignment="Center">
+                <Border x:Name="Track" CornerRadius="13" Background="#2A3040" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1"/>
+                <Panel x:Name="PART_MovingKnobs">
+                  <Ellipse x:Name="Thumb" Width="20" Height="20" Fill="#98A1B3" HorizontalAlignment="Left" Margin="3,0,0,0">
+                    <Ellipse.Transitions>
+                      <Transitions>
+                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut"/>
+                      </Transitions>
+                    </Ellipse.Transitions>
+                  </Ellipse>
+                </Panel>
+              </Grid>
+              <ContentPresenter x:Name="PART_ContentPresenter"
+                                Content="{TemplateBinding Content}"
+                                VerticalAlignment="Center"/>
+            </StackPanel>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Ellipse#Thumb">
+          <Setter Property="Fill" Value="#C7CDDC"/>
+        </Style>
+        <Style Selector="^:checked">
+          <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        </Style>
+        <Style Selector="^:checked /template/ Border#Track">
+          <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+          <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        </Style>
+        <Style Selector="^:checked /template/ Ellipse#Thumb">
+          <Setter Property="RenderTransform" Value="translateX(20px)"/>
+          <Setter Property="Fill" Value="White"/>
+        </Style>
+      </ControlTheme>
+
+      <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Panel Background="Transparent">
+              <Track x:Name="PART_Track"
+                     IsDirectionReversed="True"
+                     Maximum="{TemplateBinding Maximum}"
+                     Minimum="{TemplateBinding Minimum}"
+                     Orientation="{TemplateBinding Orientation}"
+                     Value="{TemplateBinding Value}"
+                     ViewportSize="{TemplateBinding ViewportSize}">
+                <Thumb x:Name="thumb" Background="#47506A" MinWidth="10" MinHeight="10" Margin="1,2">
+                  <Thumb.Template>
+                    <ControlTemplate>
+                      <Border Background="{TemplateBinding Background}" CornerRadius="5"/>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track>
+            </Panel>
+          </ControlTemplate>
+        </Setter>
+        <Style Selector="^:vertical">
+          <Setter Property="Width" Value="12"/>
+        </Style>
+        <Style Selector="^:horizontal">
+          <Setter Property="Height" Value="12"/>
+        </Style>
+        <Style Selector="^ /template/ Thumb:pointerover">
+          <Setter Property="Background" Value="#5A6480"/>
+        </Style>
+      </ControlTheme>
+
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme/>
+
+    <Style Selector="Window">
+      <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+      <Setter Property="Background" Value="{StaticResource Bg0Brush}"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="26"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="17"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.h3">
+      <Setter Property="FontSize" Value="14.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.dim">
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{StaticResource CardBrush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="Padding" Value="20"/>
+    </Style>
+
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="{StaticResource Card2Brush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="9"/>
+      <Setter Property="Padding" Value="10,6"/>
+    </Style>
+
+    <Style Selector="Button.accent">
+      <Setter Property="Theme" Value="{StaticResource AccentButton}"/>
+    </Style>
+    <Style Selector="Button.ghost">
+      <Setter Property="Theme" Value="{StaticResource GhostButton}"/>
+    </Style>
+    <Style Selector="Button.danger">
+      <Setter Property="Theme" Value="{StaticResource DangerButton}"/>
+    </Style>
+    <Style Selector="Button.chrome">
+      <Setter Property="Theme" Value="{StaticResource ChromeButton}"/>
+    </Style>
+    <Style Selector="Button.chrome.close:pointerover /template/ Border#root">
+      <Setter Property="Background" Value="#8C2E3A"/>
+    </Style>
+
+    <Style Selector="ToggleSwitch">
+      <Setter Property="Theme" Value="{StaticResource ModernSwitch}"/>
+    </Style>
+
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="{StaticResource Card2Brush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="Padding" Value="12,7"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}"/>
+    </Style>
+    <Style Selector="TextBox:focus">
+      <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+    </Style>
+    <Style Selector="TextBox.mono">
+      <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+
+    <Style Selector="ListBox.nav">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="SelectionMode" Value="Single"/>
+      <Setter Property="ItemContainerTheme" Value="{StaticResource NavListBoxItem}"/>
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem TextBlock">
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected TextBlock">
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style Selector="ListBox.nav ListBoxItem:selected Path.icon">
+      <Setter Property="Stroke" Value="{StaticResource AccentBrush}"/>
+    </Style>
+
+    <Style Selector="ListBox.log">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="ItemContainerTheme" Value="{StaticResource LogListBoxItem}"/>
+    </Style>
+
+    <Style Selector="ToolTip">
+      <Setter Property="Background" Value="{StaticResource Card2Brush}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
+      <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="10,6"/>
+    </Style>
+
+    <Style Selector="Separator">
+      <Setter Property="Background" Value="{StaticResource DividerBrush}"/>
+    </Style>
+
+  </Application.Styles>
+</Application>
